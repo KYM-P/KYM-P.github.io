@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김영민 | Android 개발자 포트폴리오</title>
+<meta name="description" content="Android 개발자 김영민의 포트폴리오. KOIN 캠퍼스 앱, AI AudioBook 프로젝트.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>김영민</h1>
+  <p class="role">Android 개발자 · Kotlin · Jetpack Compose</p>
+  <p class="links">
+    <a href="mailto:gmyeongmin@gmail.com">gmyeongmin@gmail.com</a>
+    <a href="https://github.com/KYM-P">github.com/KYM-P</a>
+  </p>
+  <nav>
+    <a href="#koin">KOIN</a>
+    <a href="#audiobook">AI AudioBook</a>
+    <a href="#experience">경력</a>
+    <a href="#education">학력</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ KOIN ============ -->
+  <section id="koin">
+    <p class="eyebrow">프로젝트</p>
+    <h2>KOIN</h2>
+    <p>한국기술교육대학교 학생용 캠퍼스 앱입니다. 교내 동아리 BCSDLab에서 백엔드, 프로젝트 매니저, 데이터 분석가, 프론트엔드, iOS 개발자 등과 협업하여 만들고 있고, Android 앱 개발자로 참여했습니다.</p>
+
+    <dl class="facts">
+      <div><dt>기간</dt><dd>2025.3 ~ 현재</dd></div>
+      <div><dt>링크</dt><dd><a href="https://play.google.com/store/apps/details?id=in.koreatech.koin&hl=ko">Google Play</a> · <a href="https://github.com/BCSDLab/KOIN_ANDROID">GitHub</a></dd></div>
+      <div><dt>담당 기능</dt><dd>콜밴 모집 · 팀원 모집 · 게시판 · 식단 · 동아리</dd></div>
+      <div><dt>스택</dt><dd>Kotlin · Compose · XML · MVVM · Clean Architecture · Orbit MVI · Hilt · Room · GitHub Actions · Firebase</dd></div>
+    </dl>
+
+    <figure class="shot">
+      <img src="assets/koin-screens.png" alt="KOIN 앱 화면: 홈, 카테고리, 식단" loading="lazy">
+      <figcaption>KOIN 앱 화면 (홈 · 카테고리 · 식단)</figcaption>
+    </figure>
+
+    <!-- 1. Orbit MVI -->
+    <h3>Orbit MVI와 Jetpack Compose</h3>
+    <p class="lead">상태는 하나로, 화면은 선언형으로 바꿨습니다</p>
+    <div class="rows">
+      <div class="rowhead"><span>문제</span><span></span><span>해결</span></div>
+      <div class="pair">
+        <div class="box"><b>상태 관리</b>LiveData·StateFlow로<br>여러 곳에 흩어진 상태</div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>화면당 State 하나로 정리</b>레이스 컨디션 가능성을<br>Orbit reduce로 방지</div>
+      </div>
+      <div class="pair">
+        <div class="box"><b>화면 구성</b>상태가 바뀔 때마다<br>View를 직접 갱신</div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>선언형 Compose로 화면 구성</b>State만 바꾸면<br>화면이 따라옴</div>
+      </div>
+    </div>
+    <p class="note"><span class="tag">과정</span>State를 직접 구현하면 갱신이 겹칠 때 레이스 컨디션이 생길 수 있어, Orbit MVI의 reduce로 상태 갱신을 통일해 이를 방지하려 했습니다.</p>
+
+    <!-- 2. Recomposition -->
+    <h3>Compose 리컴포지션 최적화</h3>
+    <p class="lead">리컴포지션을 늘리던 원인을 하나씩 막았습니다</p>
+    <div class="rows">
+      <div class="rowhead"><span>원인</span><span></span><span>해결</span></div>
+      <div class="pair">
+        <div class="box">매번 새로 만들어지는 값<small>리스트 · 람다 · Action · Colors</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>remember로 고정</b><small>같은 인스턴스를 재사용</small></div>
+      </div>
+      <div class="pair">
+        <div class="box">안정성을 모르는 컬렉션<small>List</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>ImmutableList</b><small>변경이 없으면 건너뛸 수 있게</small></div>
+      </div>
+      <div class="pair">
+        <div class="box">항목을 구분하지 못하는 목록<small>LazyColumn items</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>key = id</b><small>항목 단위로 재사용</small></div>
+      </div>
+      <div class="pair">
+        <div class="box">너무 많은 LaunchedEffect 키<small>키가 바뀔 때마다 재실행</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>키 최소화</b><small>Unit · 상수 키</small></div>
+      </div>
+    </div>
+    <p class="note"><span class="tag">문제</span>debug 빌드로 테스트하던 중 스크롤 화면이 생각보다 버벅였습니다.</p>
+    <p class="note"><span class="tag">인식</span>Layout Inspector의 재구성 횟수를 보며 불필요하게 다시 그려지는 컴포저블을 찾았습니다.</p>
+    <p class="note"><span class="tag">과정</span>기능을 개발하면서 같은 규칙을 반복해서 적용했습니다.</p>
+
+    <!-- 3. Room cache -->
+    <h3>Room 기반 오프라인 캐시</h3>
+    <p class="lead">화면은 항상 Room에서 읽고, 원격 호출은 Room을 갱신합니다</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 700 340" role="img" aria-label="화면 요청 후 캐시가 1시간 이내면 Room에서 읽고, 아니면 원격 호출 후 Room에 저장하고 캐시 시각을 갱신합니다. 실패하면 인터넷 연결 여부에 따라 예외를 전달하거나 마지막 캐시로 폴백합니다.">
+        <defs>
+          <marker id="ah" orient="auto" markerWidth="6" markerHeight="6" refX="3" refY="3">
+            <path d="M0 0 L6 3 L0 6 Z" class="ahead"/>
+          </marker>
+        </defs>
+        <!-- lines -->
+        <g class="ln" marker-end="url(#ah)">
+          <path d="M112 56 H158"/>
+          <path d="M328 56 H533"/>
+          <path d="M244 96 V150"/>
+          <path d="M244 200 V254"/>
+          <path d="M332 176 H394"/>
+          <path d="M332 296 H394"/>
+          <path d="M156 296 H114"/>
+        </g>
+        <g class="ln">
+          <path d="M540 176 H610"/>
+          <path d="M572 296 H610"/>
+        </g>
+        <path class="ln" d="M610 296 V82" marker-end="url(#ah)"/>
+        <!-- boxes -->
+        <rect class="nb" x="0" y="32" width="112" height="48" rx="8"/>
+        <text x="56" y="61" class="t">화면 요청</text>
+        <polygon class="nd" points="244,16 328,56 244,96 160,56"/>
+        <text x="244" y="61" class="t">1시간 이내?</text>
+        <rect class="nb hl" x="535" y="32" width="150" height="48" rx="8"/>
+        <text x="610" y="61" class="t b">Room에서 읽기</text>
+        <rect class="nb" x="156" y="152" width="176" height="48" rx="8"/>
+        <text x="244" y="181" class="t">원격 호출 + Room 저장</text>
+        <rect class="nb" x="396" y="152" width="144" height="48" rx="8"/>
+        <text x="468" y="181" class="t">캐시 시각 갱신</text>
+        <polygon class="nd" points="244,256 332,296 244,336 156,296"/>
+        <text x="244" y="301" class="t">인터넷 연결됨?</text>
+        <rect class="nb" x="0" y="272" width="112" height="48" rx="8"/>
+        <text x="56" y="301" class="t">예외 전달</text>
+        <rect class="nb" x="396" y="268" width="176" height="56" rx="8"/>
+        <text x="484" y="292" class="t">마지막 캐시로 폴백</text>
+        <text x="484" y="311" class="t s">(로그만 남김)</text>
+        <!-- labels -->
+        <text x="431" y="44" class="lb">예</text>
+        <text x="256" y="128" class="lb l">아니오</text>
+        <text x="364" y="166" class="lb">성공</text>
+        <text x="256" y="232" class="lb l">실패</text>
+        <text x="134" y="286" class="lb">예</text>
+        <text x="364" y="286" class="lb">아니오</text>
+      </svg>
+    </figure>
+    <p class="note"><span class="tag">문제</span>특정 화면을 오프라인에서도 볼 수 있게 하자는 기획에서 출발했습니다.</p>
+    <p class="note"><span class="tag">과정</span>TTL이 너무 짧으면 매번 원격 호출하는 것과 차이가 없고, 너무 길면 바뀐 값이 늦게 반영됩니다. 시간표처럼 정확해야 하는 정보는 어긋나면 사용자의 시간 손실로 이어질 수 있어서, 타기 전 30분~1시간 이내로 자주 확인한다고 보고 1시간으로 정했습니다.</p>
+  </section>
+
+  <!-- ============ AI AudioBook ============ -->
+  <section id="audiobook">
+    <p class="eyebrow">프로젝트</p>
+    <h2>AI AudioBook</h2>
+    <p>그림책 스캔 이미지를 AI로 분석하고, AI로 음성과 음향을 생성해 오디오북으로 만드는 시스템입니다. 이미지 처리, 음성·음향 생성, FastAPI 서버, Android 앱까지 전체를 직접 구현했습니다.</p>
+    <dl class="facts">
+      <div><dt>기간</dt><dd>2026.4 ~ 2026.6</dd></div>
+      <div><dt>링크</dt><dd><a href="https://github.com/KYM-P/AIAudioBookApplication">GitHub (Android 앱)</a></dd></div>
+    </dl>
+
+    <h3>이미지에서 오디오북까지 전 과정을 구현했습니다</h3>
+    <ol class="pipeline">
+      <li class="box"><b>그림책 스캔 이미지</b></li>
+      <li class="box"><b>텍스트·장면 이해</b><small>문자: Cloud Vision OCR</small><small>이미지: Aya Vision</small></li>
+      <li class="box end"><b>감정별 음성 생성</b><small>감정 분류: Claude Haiku</small><small>음성: ElevenLabs TTS</small></li>
+      <li class="elbow" aria-hidden="true"></li>
+      <li class="box second"><b>배경음·효과음 생성</b><small>Stable Audio Open</small><small>CLAP으로 후보 선택</small></li>
+      <li class="box"><b>믹싱</b><small>numpy · scipy</small><small>highshelf 필터 · 소프트 리미터</small></li>
+      <li class="box hl end"><b>Android 앱 재생</b><small>FastAPI 서버에서 스트리밍</small><small>Kotlin · MediaPlayer</small></li>
+    </ol>
+  </section>
+
+  <!-- ============ 경력 / 학력 ============ -->
+  <section id="experience">
+    <p class="eyebrow">경력</p>
+    <h2>현장실습(인턴) 위세아이텍</h2>
+    <p class="meta">2026.6 ~ 2026.12</p>
+    <p>공공기관 데이터 품질 진단 결과를 검토하는 업무를 맡고, 반복되는 검토 과정을 자동화하는 도구를 직접 기획해 만들어 사용했습니다. 구현에는 AI 코딩 도구를 활용했습니다.</p>
+    <ul>
+      <li>엑셀 진단 결과 6단계 자동 검사 프로그램</li>
+      <li>확인점검 목록·제출 자료 자동 수집 Chrome 확장 프로그램</li>
+      <li>업무 목록 관리 및 의견 문구 자동 생성 HTML 도구</li>
+    </ul>
+    <p><strong>성과</strong> 자동 검사 도입으로 건당 검토 시간을 1~2분에서 30초 이내로 줄였고, 같은 도구로 같은 기준을 적용해 담당자마다 달랐던 검토 방식과 결과 문구를 통일했습니다. 관련 업무를 담당하는 팀원 전원이 사용했습니다.</p>
+  </section>
+
+  <section id="education">
+    <p class="eyebrow">학력</p>
+    <h2>한국기술교육대학교</h2>
+    <p class="meta">2021 ~ 현재 (2027 졸업 예정) · 학점 4.09 / 4.5</p>
+  </section>
+</main>
+
+<footer>© 2026 김영민</footer>
+</body>
+</html>
