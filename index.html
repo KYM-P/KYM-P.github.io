@@ -5,45 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김영민 | Android 개발자 포트폴리오</title>
 <meta name="description" content="Android 개발자 김영민의 포트폴리오. KOIN 캠퍼스 앱, AI AudioBook 프로젝트.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김영민 | Android 개발자 포트폴리오">
+<meta property="og:description" content="Android를 주축으로 개발하는 개발자 김영민의 포트폴리오입니다.">
+<meta name="theme-color" content="#2f5bea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bea'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
 </head>
 <body>
-<header class="hero">
-  <h1>김영민</h1>
-  <p class="role">Android 개발자 · Kotlin · Jetpack Compose</p>
-  <p class="links">
-    <a href="mailto:gmyeongmin@gmail.com">gmyeongmin@gmail.com</a>
-    <a href="https://github.com/KYM-P">github.com/KYM-P</a>
-  </p>
-  <nav>
-    <a href="#koin">KOIN</a>
-    <a href="#audiobook">AI AudioBook</a>
-    <a href="#experience">경력</a>
-    <a href="#education">학력</a>
-  </nav>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">김영민</a>
+    <nav aria-label="섹션 이동">
+      <a href="#koin">KOIN</a>
+      <a href="#audiobook">AI AudioBook</a>
+      <a href="#experience">경력</a>
+      <a href="#education">학력</a>
+      <a href="#certificates">자격증</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 전환" title="화면 테마 전환">◐</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <p class="kicker">Android Developer</p>
+    <h1>김영민</h1>
+    <p class="intro">Android를 주축으로 개발하는 개발자입니다.</p>
+    <ul class="stack-chips" aria-label="주요 기술">
+      <li>Kotlin</li><li>Jetpack Compose</li><li>Orbit MVI</li><li>Hilt</li><li>Room</li><li>GitHub Actions</li><li>FastAPI</li>
+    </ul>
+    <p class="cta">
+      <a class="btn primary" href="https://github.com/KYM-P">GitHub</a>
+      <a class="mail" href="mailto:gmyeongmin@gmail.com">gmyeongmin@gmail.com</a>
+    </p>
+  </div>
 </header>
 
 <main>
   <!-- ============ KOIN ============ -->
-  <section id="koin">
-    <p class="eyebrow">프로젝트</p>
+  <section id="koin" class="card reveal">
+    <p class="eyebrow">프로젝트 01</p>
     <h2>KOIN</h2>
-    <p>한국기술교육대학교 학생용 캠퍼스 앱입니다. 교내 동아리 BCSDLab에서 백엔드, 프로젝트 매니저, 데이터 분석가, 프론트엔드, iOS 개발자 등과 협업하여 만들고 있고, Android 앱 개발자로 참여했습니다.</p>
+    <p class="desc">한국기술교육대학교 학생용 캠퍼스 앱입니다. 교내 동아리 BCSDLab에서 백엔드, 프로젝트 매니저, 데이터 분석가, 프론트엔드, iOS 개발자 등과 협업하여 만들고 있고, Android 앱 개발자로 참여했습니다.</p>
 
     <dl class="facts">
       <div><dt>기간</dt><dd>2025.3 ~ 현재</dd></div>
       <div><dt>링크</dt><dd><a href="https://play.google.com/store/apps/details?id=in.koreatech.koin&hl=ko">Google Play</a> · <a href="https://github.com/BCSDLab/KOIN_ANDROID">GitHub</a></dd></div>
-      <div><dt>담당 기능</dt><dd>콜밴 모집 · 팀원 모집 · 게시판 · 식단 · 동아리</dd></div>
-      <div><dt>스택</dt><dd>Kotlin · Compose · XML · MVVM · Clean Architecture · Orbit MVI · Hilt · Room · GitHub Actions · Firebase</dd></div>
+      <div class="wide"><dt>담당 기능</dt><dd>콜밴 모집 · 팀원 모집 · 게시판 · 식단 · 동아리</dd></div>
+      <div class="wide"><dt>스택</dt><dd>
+        <ul class="stack-chips small">
+          <li>Kotlin</li><li>Compose</li><li>XML</li><li>MVVM</li><li>Clean Architecture</li><li>Orbit MVI</li><li>Hilt</li><li>Room</li><li>GitHub Actions</li><li>Firebase</li>
+        </ul>
+      </dd></div>
     </dl>
 
     <figure class="shot">
-      <img src="assets/koin-screens.png" alt="KOIN 앱 화면: 홈, 카테고리, 식단" loading="lazy">
+      <div class="stage">
+        <img src="assets/koin-screens.png" alt="KOIN 앱 화면: 홈, 카테고리, 식단" loading="lazy">
+      </div>
       <figcaption>KOIN 앱 화면 (홈 · 카테고리 · 식단)</figcaption>
     </figure>
 
+    <details class="detail">
+      <summary><span class="sum-title">프로젝트 상세 보기</span> <span class="sub">서비스 규모 · 멀티 모듈 · 화면 구조 · 서버 통신 · Firebase</span></summary>
+
+      <h4>서비스 규모</h4>
+      <p>한국기술교육대학교의 학식, 주변 식당, 버스, 시간표, 공지사항 등 필수 정보를 제공하는 커뮤니티 서비스 앱입니다. 저장소 README 기준으로 DAU 1,100명, MAU 3,000명 이상이며 재학생의 60% 이상이 사용합니다.</p>
+
+      <h4>멀티 모듈 아키텍처</h4>
+
+      <h5>선정 이유</h5>
+      <p>화면(기능)별로 코드를 분산해 기능 간 독립성을 높이고, 한 기능을 수정했을 때 다른 기능으로 영향이 전파되는 것을 최소화하려고 했습니다.</p>
+
+      <h5>구조</h5>
+      <p>Clean Architecture를 바탕으로 앱, 기능(feature), 도메인, 데이터, 공통(core) 모듈을 나눈 멀티 모듈 구조입니다.</p>
+      <div class="arch" role="img" aria-label="모듈 구조: koin 앱 모듈, feature 기능 모듈, domain, data, core 공통 모듈, build-logic">
+        <div class="layer app"><b>koin</b><span>앱 진입점</span></div>
+        <div class="layer feat">
+          <b>feature/*</b><span>기능별 화면 모듈 · Compose UI + ViewModel</span>
+          <ul class="chips">
+            <li>home</li><li>category</li><li>article</li><li>dining</li><li>bus</li>
+            <li>store</li><li>timetable</li><li>callvan</li><li>recruitment</li><li>club</li>
+            <li>chat</li><li>user</li><li>profile</li><li>…</li>
+          </ul>
+        </div>
+        <div class="layer dom"><b>domain</b><span>UseCase · Repository 인터페이스 · 도메인 모델 (Android 의존성 없음)</span></div>
+        <div class="layer data"><b>data</b><span>Repository 구현체 · API 서비스 · DTO</span></div>
+        <div class="layer core"><b>core/*</b><span>network · designsystem · navigation · analytics · notification · onboarding · webapp</span></div>
+        <div class="layer build"><b>build-logic</b><span>Gradle Convention Plugin</span></div>
+      </div>
+
+      <h4>화면 구조 (Compose + Orbit MVI)</h4>
+
+      <h5>선정 이유</h5>
+      <ul>
+        <li><strong>흩어진 상태를 하나로</strong> LiveData·StateFlow로 여러 곳에 나뉘어 있던 상태를 화면당 State 하나로 모아, 화면이 지금 어떤 상태인지 한곳에서 파악할 수 있게 했습니다.</li>
+        <li><strong>상태 갱신 통일</strong> State를 직접 구현하면 갱신이 겹칠 때 레이스 컨디션이 생길 수 있어, Orbit의 reduce로 갱신 방식을 하나로 통일했습니다.</li>
+        <li><strong>선언형 화면</strong> View를 직접 갱신하던 방식 대신 Compose를 사용해, State만 바꾸면 화면이 따라오도록 했습니다.</li>
+      </ul>
+
+      <h5>구조</h5>
+      <div class="chain" role="img" aria-label="Compose 화면이 ViewModel에 이벤트를 보내고, ViewModel은 UseCase를 호출해 결과를 reduce로 State에 반영하며, 화면은 State를 구독해 그려집니다.">
+        <div class="box"><b>Compose 화면</b><small>State를 그림</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box"><b>ViewModel</b><small>Orbit MVI</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box"><b>UseCase</b><small>domain</small></div>
+        <span class="arrow" aria-hidden="true">›</span>
+        <div class="box hl"><b>State</b><small>reduce로 갱신</small></div>
+      </div>
+      <p class="note">사용자 동작은 ViewModel로 전달되고, ViewModel은 UseCase를 호출한 결과를 reduce로 State에 반영합니다. 화면은 State가 바뀔 때마다 그에 맞게 다시 그려집니다.</p>
+
+      <h4>서버 통신</h4>
+      <p>백엔드 서버와는 REST API로 통신하며, Retrofit2와 OkHttp3를 사용합니다. API 서비스와 DTO는 data 모듈에서 관리합니다.</p>
+
+      <h5>네트워크가 없는 상태에서의 동작</h5>
+      <p>네트워크가 연결되지 않은 상태에서도 앱이 동작하도록 개발하고 있습니다. 화면의 성격에 따라 두 가지 방식으로 처리합니다.</p>
+      <ul>
+        <li><strong>재시도 화면</strong> 데이터를 불러오지 못했을 때 오류 상태를 보여주고, 다시 시도할 수 있게 합니다.</li>
+        <li><strong>캐시 데이터 사용</strong> 미리 저장해 둔 데이터를 보여줍니다. Room 기반 오프라인 캐시가 이 방식이며, 아래 사례에서 설명합니다.</li>
+      </ul>
+
+      <h4>Firebase 연동</h4>
+      <p>Firebase를 연동해 QA 빌드 배포와 앱 안정성 관리에 사용하고 있습니다.</p>
+      <ul>
+        <li><strong>App Distribution</strong> QA 빌드의 배포를 자동화하고 관리합니다.</li>
+        <li><strong>Crashlytics</strong> 앱 내부에서 발생하는 crash를 로깅하고 추적합니다.</li>
+      </ul>
+    </details>
+
     <!-- 1. Orbit MVI -->
-    <h3>Orbit MVI와 Jetpack Compose</h3>
+    <h3><span class="num">01</span>Orbit MVI와 Jetpack Compose</h3>
     <p class="lead">상태는 하나로, 화면은 선언형으로 바꿨습니다</p>
     <div class="rows">
       <div class="rowhead"><span>문제</span><span></span><span>해결</span></div>
@@ -61,7 +160,7 @@
     <p class="note"><span class="tag">과정</span>State를 직접 구현하면 갱신이 겹칠 때 레이스 컨디션이 생길 수 있어, Orbit MVI의 reduce로 상태 갱신을 통일해 이를 방지하려 했습니다.</p>
 
     <!-- 2. Recomposition -->
-    <h3>Compose 리컴포지션 최적화</h3>
+    <h3><span class="num">02</span>Compose 리컴포지션 최적화</h3>
     <p class="lead">리컴포지션을 늘리던 원인을 하나씩 막았습니다</p>
     <div class="rows">
       <div class="rowhead"><span>원인</span><span></span><span>해결</span></div>
@@ -91,7 +190,7 @@
     <p class="note"><span class="tag">과정</span>기능을 개발하면서 같은 규칙을 반복해서 적용했습니다.</p>
 
     <!-- 3. Room cache -->
-    <h3>Room 기반 오프라인 캐시</h3>
+    <h3><span class="num">03</span>Room 기반 오프라인 캐시</h3>
     <p class="lead">화면은 항상 Room에서 읽고, 원격 호출은 Room을 갱신합니다</p>
     <figure class="diagram">
       <svg viewBox="0 0 700 340" role="img" aria-label="화면 요청 후 캐시가 1시간 이내면 Room에서 읽고, 아니면 원격 호출 후 Room에 저장하고 캐시 시각을 갱신합니다. 실패하면 인터넷 연결 여부에 따라 예외를 전달하거나 마지막 캐시로 폴백합니다.">
@@ -147,10 +246,10 @@
   </section>
 
   <!-- ============ AI AudioBook ============ -->
-  <section id="audiobook">
-    <p class="eyebrow">프로젝트</p>
+  <section id="audiobook" class="card reveal">
+    <p class="eyebrow">프로젝트 02</p>
     <h2>AI AudioBook</h2>
-    <p>그림책 스캔 이미지를 AI로 분석하고, AI로 음성과 음향을 생성해 오디오북으로 만드는 시스템입니다. 이미지 처리, 음성·음향 생성, FastAPI 서버, Android 앱까지 전체를 직접 구현했습니다.</p>
+    <p class="desc">그림책 스캔 이미지를 AI로 분석하고, AI로 음성과 음향을 생성해 오디오북으로 만드는 시스템입니다. 이미지 처리, 음성·음향 생성, FastAPI 서버, Android 앱까지 전체를 직접 구현했습니다.</p>
     <dl class="facts">
       <div><dt>기간</dt><dd>2026.4 ~ 2026.6</dd></div>
       <div><dt>링크</dt><dd><a href="https://github.com/KYM-P/AIAudioBookApplication">GitHub (Android 앱)</a></dd></div>
@@ -158,37 +257,112 @@
 
     <h3>이미지에서 오디오북까지 전 과정을 구현했습니다</h3>
     <ol class="pipeline">
-      <li class="box"><b>그림책 스캔 이미지</b></li>
-      <li class="box"><b>텍스트·장면 이해</b><small>문자: Cloud Vision OCR</small><small>이미지: Aya Vision</small></li>
-      <li class="box end"><b>감정별 음성 생성</b><small>감정 분류: Claude Haiku</small><small>음성: ElevenLabs TTS</small></li>
+      <li class="box"><span class="n">1</span><b>그림책 스캔 이미지</b></li>
+      <li class="box"><span class="n">2</span><b>텍스트·장면 이해</b><small>문자: Cloud Vision OCR</small><small>이미지: Aya Vision</small></li>
+      <li class="box end"><span class="n">3</span><b>감정별 음성 생성</b><small>감정 분류: Claude Haiku</small><small>음성: ElevenLabs TTS</small></li>
       <li class="elbow" aria-hidden="true"></li>
-      <li class="box second"><b>배경음·효과음 생성</b><small>Stable Audio Open</small><small>CLAP으로 후보 선택</small></li>
-      <li class="box"><b>믹싱</b><small>numpy · scipy</small><small>highshelf 필터 · 소프트 리미터</small></li>
-      <li class="box hl end"><b>Android 앱 재생</b><small>FastAPI 서버에서 스트리밍</small><small>Kotlin · MediaPlayer</small></li>
+      <li class="box second"><span class="n">4</span><b>배경음·효과음 생성</b><small>Stable Audio Open</small><small>CLAP으로 후보 선택</small></li>
+      <li class="box"><span class="n">5</span><b>믹싱</b><small>numpy · scipy</small><small>highshelf 필터 · 소프트 리미터</small></li>
+      <li class="box hl end"><span class="n">6</span><b>Android 앱 재생</b><small>FastAPI 서버에서 스트리밍</small><small>Kotlin · MediaPlayer</small></li>
     </ol>
+
+    <details class="detail">
+      <summary><span class="sum-title">프로젝트 상세 보기</span> <span class="sub">프로젝트 개요 · 사용 도구</span></summary>
+
+      <h4>프로젝트 개요</h4>
+      <p>그림책 스캔 이미지에서 글과 장면을 읽어 내고, 감정에 맞는 음성과 배경음·효과음을 생성해 하나의 오디오북으로 합칩니다. 이미지 처리, 음성·음향 생성, FastAPI 서버, Android 앱까지 전체를 직접 구현했습니다.</p>
+
+      <h4>사용 도구</h4>
+      <dl class="toolrows">
+        <div><dt>이미지 이해</dt><dd>
+          <ul class="stack-chips small"><li>Cloud Vision OCR</li><li>Aya Vision</li></ul>
+          <span class="why">글자는 OCR로, 장면은 비전 모델로 읽습니다.</span></dd></div>
+        <div><dt>음성 생성</dt><dd>
+          <ul class="stack-chips small"><li>Claude Haiku</li><li>ElevenLabs TTS</li></ul>
+          <span class="why">Claude Haiku로 문장의 감정을 분류하고, 감정별로 ElevenLabs TTS 음성을 생성합니다.</span></dd></div>
+        <div><dt>배경음 · 효과음</dt><dd>
+          <ul class="stack-chips small"><li>Stable Audio Open</li><li>CLAP</li></ul>
+          <span class="why">Stable Audio Open으로 3개의 후보를 생성하고, CLAP으로 각 후보의 점수를 산정해 가장 뛰어난 결과를 선택합니다.</span></dd></div>
+        <div><dt>오디오 믹싱</dt><dd>
+          <ul class="stack-chips small"><li>numpy</li><li>scipy</li></ul>
+          <span class="why">highshelf 필터와 소프트 리미터를 적용해 음성과 음향을 섞습니다.</span></dd></div>
+        <div><dt>서버</dt><dd>
+          <ul class="stack-chips small"><li>FastAPI</li><li>AWS EC2</li></ul>
+          <span class="why">FastAPI 서버는 로컬 PC에서 실행하고, AWS EC2에 SSH 역방향 터널로 연결해 앱에서 접속할 수 있게 했습니다. 완성된 오디오는 앱으로 스트리밍합니다.</span></dd></div>
+        <div><dt>Android 앱</dt><dd>
+          <ul class="stack-chips small"><li>Kotlin</li><li>MediaPlayer</li></ul>
+          <span class="why">서버에서 스트리밍한 오디오북을 재생합니다. 앱은 app, domain, data, design 모듈로 나뉘어 있습니다.</span></dd></div>
+      </dl>
+    </details>
   </section>
 
   <!-- ============ 경력 / 학력 ============ -->
-  <section id="experience">
+  <section id="experience" class="card reveal">
     <p class="eyebrow">경력</p>
     <h2>현장실습(인턴) 위세아이텍</h2>
     <p class="meta">2026.6 ~ 2026.12</p>
-    <p>공공기관 데이터 품질 진단 결과를 검토하는 업무를 맡고, 반복되는 검토 과정을 자동화하는 도구를 직접 기획해 만들어 사용했습니다. 구현에는 AI 코딩 도구를 활용했습니다.</p>
-    <ul>
+    <p class="desc">공공기관 데이터 품질 진단 결과를 검토하는 업무를 맡고, 반복되는 검토 과정을 자동화하는 도구를 직접 기획해 만들어 사용했습니다. 구현에는 AI 코딩 도구를 활용했습니다.</p>
+    <ul class="tools">
       <li>엑셀 진단 결과 6단계 자동 검사 프로그램</li>
       <li>확인점검 목록·제출 자료 자동 수집 Chrome 확장 프로그램</li>
       <li>업무 목록 관리 및 의견 문구 자동 생성 HTML 도구</li>
     </ul>
-    <p><strong>성과</strong> 자동 검사 도입으로 건당 검토 시간을 1~2분에서 30초 이내로 줄였고, 같은 도구로 같은 기준을 적용해 담당자마다 달랐던 검토 방식과 결과 문구를 통일했습니다. 관련 업무를 담당하는 팀원 전원이 사용했습니다.</p>
+    <p class="result"><strong>성과</strong> 자동 검사 도입으로 건당 검토 시간을 1~2분에서 30초 이내로 줄였고, 같은 도구로 같은 기준을 적용해 담당자마다 달랐던 검토 방식과 결과 문구를 통일했습니다. 관련 업무를 담당하는 팀원 전원이 사용했습니다.</p>
   </section>
 
-  <section id="education">
-    <p class="eyebrow">학력</p>
-    <h2>한국기술교육대학교</h2>
-    <p class="meta">2021 ~ 현재 (2027 졸업 예정) · 학점 4.09 / 4.5</p>
-  </section>
+  <div class="duo">
+    <section id="education" class="card reveal">
+      <p class="eyebrow">학력</p>
+      <h2>한국기술교육대학교</h2>
+      <p class="meta">2021 ~ 현재 (2027 졸업 예정)</p>
+      <p class="big">4.09 <span>/ 4.5</span></p>
+    </section>
+
+    <section id="certificates" class="card reveal">
+      <p class="eyebrow">자격증</p>
+      <h2>정보처리기사</h2>
+      <p class="meta">2026.06 · 한국산업인력공단</p>
+    </section>
+  </div>
 </main>
 
 <footer>© 2026 김영민</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // 테마 전환
+  var btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  if (!('IntersectionObserver' in window)) { root.classList.remove('js'); return; }
+
+  // 스크롤 등장 효과
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // 현재 섹션 메뉴 강조
+  var links = {};
+  document.querySelectorAll('.topbar nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+        if (links[e.target.id]) links[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+})();
+</script>
 </body>
 </html>
